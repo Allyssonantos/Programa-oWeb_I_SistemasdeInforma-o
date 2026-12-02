@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Cadastro de Alunos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <header class="bg-primary text-white py-4">
+        <div class="container">
+            <h1 class="h3 mb-1">Sistema de Cadastro de Alunos</h1>
+            <p class="mb-0">Cadastre alunos e consulte a lista nesta página.</p>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        <section class="mb-4" aria-labelledby="ajuda-titulo">
+            <button
+                class="btn btn-outline-primary"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#orientacoes"
+                aria-expanded="false"
+                aria-controls="orientacoes">
+                Como usar o sistema
+            </button>
+            <div class="collapse mt-3" id="orientacoes">
+                <div class="card card-body">
+                    <h2 class="h5" id="ajuda-titulo">Orientações</h2>
+                    <p class="mb-0">Preencha os dados do aluno e selecione <strong>Cadastrar aluno</strong>. Os alunos cadastrados aparecem na tabela abaixo. Use o botão <strong>Excluir</strong> para remover um cadastro.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <section class="col-lg-5" aria-labelledby="formulario-titulo">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3" id="formulario-titulo">Novo aluno</h2>
+                        <form id="formulario-aluno">
+                            <div class="mb-3">
+                                <label class="form-label" for="nome">Nome completo</label>
+                                <input class="form-control" id="nome" name="nome" type="text" autocomplete="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="email">E-mail</label>
+                                <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="curso">Curso</label>
+                                <select class="form-select" id="curso" name="curso" required>
+                                    <option value="" selected disabled>Selecione um curso</option>
+                                    <option>Sistemas de Informação</option>
+                                    <option>Ciência da Computação</option>
+                                    <option>Análise e Desenvolvimento de Sistemas</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="turno">Turno</label>
+                                <select class="form-select" id="turno" name="turno" required>
+                                    <option value="" selected disabled>Selecione um turno</option>
+                                    <option>Matutino</option>
+                                    <option>Vespertino</option>
+                                    <option>Noturno</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Cadastrar aluno</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="col-lg-7" aria-labelledby="lista-titulo">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-3" id="lista-titulo">Alunos cadastrados</h2>
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Nome</th>
+                                        <th scope="col">E-mail</th>
+                                        <th scope="col">Curso</th>
+                                        <th scope="col">Turno</th>
+                                        <th scope="col"><span class="visually-hidden">Ações</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lista-alunos">
+                                    <tr id="lista-vazia">
+                                        <td class="text-center text-body-secondary py-4" colspan="5">Nenhum aluno cadastrado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const formulario = document.querySelector("#formulario-aluno");
+        const listaAlunos = document.querySelector("#lista-alunos");
+        const alunos = [];
+
+        function atualizarLista() {
+            listaAlunos.replaceChildren();
+
+            if (alunos.length === 0) {
+                const linhaVazia = document.createElement("tr");
+                const mensagem = document.createElement("td");
+                mensagem.className = "text-center text-body-secondary py-4";
+                mensagem.colSpan = 5;
+                mensagem.textContent = "Nenhum aluno cadastrado.";
+                linhaVazia.append(mensagem);
+                listaAlunos.append(linhaVazia);
+                return;
+            }
+
+            alunos.forEach((aluno, indice) => {
+                const linha = document.createElement("tr");
+
+                [aluno.nome, aluno.email, aluno.curso, aluno.turno].forEach((valor) => {
+                    const celula = document.createElement("td");
+                    celula.textContent = valor;
+                    linha.append(celula);
+                });
+
+                const celulaAcao = document.createElement("td");
+                const botaoExcluir = document.createElement("button");
+                botaoExcluir.className = "btn btn-sm btn-outline-danger";
+                botaoExcluir.type = "button";
+                botaoExcluir.textContent = "Excluir";
+                botaoExcluir.setAttribute("aria-label", `Excluir cadastro de ${aluno.nome}`);
+                botaoExcluir.addEventListener("click", () => {
+                    alunos.splice(indice, 1);
+                    atualizarLista();
+                });
+                celulaAcao.append(botaoExcluir);
+                linha.append(celulaAcao);
+                listaAlunos.append(linha);
+            });
+        }
+
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            const dados = new FormData(formulario);
+            alunos.push({
+                nome: dados.get("nome").trim(),
+                email: dados.get("email").trim(),
+                curso: dados.get("curso"),
+                turno: dados.get("turno")
+            });
+            atualizarLista();
+            formulario.reset();
+            formulario.querySelector("#nome").focus();
+        });
+    </script>
+</body>
+</html>

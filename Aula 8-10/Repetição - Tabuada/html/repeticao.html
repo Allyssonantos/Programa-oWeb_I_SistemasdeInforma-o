@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula de JS - Repetição</title>
+    <link rel="stylesheet" href="../css/repeticao.css">
+</head>
+
+<body>
+    <form>
+        <h1>Tabuada</h1>
+
+        <p>Digite o número da tabuada que você deseja visualizar.</p>
+        
+        <label for="num">Número: </label>
+        <input id="num" type="number">
+
+        <br>
+        
+        <label for="inicio">A tabuada se inicia com o número: </label>
+        <input type="number" id="inicio">
+        
+        <br>
+        
+        <label for="fim">A tabuada termina com o número: </label>
+        <input type="number" id="fim">
+
+        <br>
+
+        <button type="button" onclick="gerarTabuada()">Gerar tabuada</button>
+    </form>
+
+    <div id="tabuada">
+        
+        <h1>Resultado</h1>
+        <div id="resultado">
+            <p>Nenhuma tabuada foi gerada!</p>
+        </div>
+
+    </div>
+
+    <script src="../js/repeticao.js"></script>
+</body>
+
+</html>
